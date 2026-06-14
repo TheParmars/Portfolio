@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechatronics Engineer Portfolio</title>
+    <meta name="description" content="Portfolio of a Mechatronics Engineer specializing in the integration of mechanical design, embedded electronics, and intelligent control software.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loader-ring"></div>
+            <div class="loading-meta">
+                <span class="loading-state">SYSTEM BOOT</span>
+                <h2>Mechatronics Interface Initializing</h2>
+                <p>Loading control routines, sensor arrays, and robotics subsystems.</p>
+                <div class="loading-dots">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blueprint grid background pattern overlay -->
+    <div class="blueprint-grid"></div>
+
+    <!-- Header / Navigation Bar -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-text">SYSTEM.INIT</span>
+            <span class="logo-cursor"></span>
+        </div>
+        <nav class="nav-menu" id="nav-menu">
+            <a href="#hero" class="nav-link active">// home</a>
+            <a href="#about" class="nav-link">// about</a>
+            <a href="#experience" class="nav-link">// experience</a>
+            <a href="#education" class="nav-link">// academia</a>
+            <a href="#skills" class="nav-link">// spec_sheet</a>
+            <a href="#projects" class="nav-link">// projects</a>
+            <a href="#contact" class="nav-link">// contact</a>
+        </nav>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="system-status">
+            <span class="status-dot animate-pulse"></span>
+            <span class="status-text font-mono">SYS_OK // ACTIVE</span>
+        </div>
+    </header>
+
+    <!-- Sidebar coordinate indicator -->
+    <aside class="coordinate-aside font-mono">
+        <div class="coord-item">LAT: <span id="val-lat">45.0000</span>° N</div>
+        <div class="coord-item">LNG: <span id="val-lng">90.0000</span>° E</div>
+        <div class="coord-line"></div>
+        <div class="coord-mode">AUTO_CTRL</div>
+    </aside>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <!-- Background Graphic -->
+            <div class="hero-bg-graphic">
+                <svg class="bg-schematic-svg" viewBox="0 0 500 200" fill="none" stroke="currentColor">
+                    <!-- Coordinate grids -->
+                    <path d="M 0,100 L 500,100 M 250,0 L 250,200" stroke="rgba(255,255,255,0.05)" stroke-dasharray="5,5" />
+                    <!-- Rotating/moving arm visual links -->
+                    <g class="mech-arm">
+                        <line x1="250" y1="100" x2="330" y2="60" stroke="#C87D55" stroke-width="2" />
+                        <line x1="330" y1="60" x2="400" y2="120" stroke="#5A8FBC" stroke-width="2" />
+                        <circle cx="250" cy="100" r="8" fill="#12161A" stroke="#C87D55" stroke-width="2" />
+                        <circle cx="330" cy="60" r="6" fill="#12161A" stroke="#C87D55" stroke-width="2" />
+                        <circle cx="400" cy="120" r="5" fill="#12161A" stroke="#5A8FBC" stroke-width="2" />
+                    </g>
+                    <!-- Concentric motion path arcs -->
+                    <path d="M 200,100 A 50,50 0 0,1 300,100" stroke="rgba(90, 143, 188, 0.2)" stroke-dasharray="4,4" />
+                    <path d="M 170,100 A 80,80 0 0,1 330,100" stroke="rgba(200, 125, 85, 0.15)" />
+                </svg>
+            </div>
+
+            <div class="robotics-ambient">
+                <span class="ambient-dot dot-1"></span>
+                <span class="ambient-dot dot-2"></span>
+                <span class="ambient-dot dot-3"></span>
+            </div>
+            
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="hero-header-meta font-mono">
+                        <span class="meta-tag">&lt;mechatronics_eng&gt;</span>
+                        <span class="meta-line"></span>
+                        <span class="meta-version">VER_1.0.4</span>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        <span class="hero-name-tag font-mono">// SYS_INIT: PAAVAN PARMAR</span><br>
+                        Designing hardware.<br>
+                        Writing software.<br>
+                        <span class="accent-text">Making them move.</span>
+                    </h1>
+                    
+                    <p class="hero-description">
+                        I am a Mechatronics Engineer dedicated to bridging the physical and digital worlds. I integrate mechanical precision, intelligent electronics, and robust control software to build next-generation automated systems.
+                    </p>
+
+                    <div class="hero-cta-group">
+                        <a href="#projects" class="btn btn-primary">
+                            <span>Explore Projects</span>
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="resume.pdf" class="btn btn-secondary" download>
+                            <span>Download Resume</span>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">
+                            <span>Get In Touch</span>
+                        </a>
+                    </div>
+                    <div class="hero-metrics-panel font-mono">
+                        <div class="metric-card">
+                            <span class="metric-value" data-target="72">0</span>
+                            <span>Systems Modeled</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-value" data-target="18">0</span>
+                            <span>Control Loops Tuned</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-value" data-target="93">0</span>
+                            <span>Simulations Run</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subtle blueprint interactive card -->
+                <div class="hero-blueprint-panel">
+                    <div class="panel-header font-mono">
+                        <span class="panel-title">// SYS_OPERATOR //</span>
+                        <span class="panel-coords">ID: CPO_ROBOTICS</span>
+                    </div>
+                    <div class="panel-body photo-panel">
+                        <img src="profile.png" alt="Paavan Parmar" class="panel-profile-photo">
+                    </div>
+                    <div class="panel-footer font-mono">
+                        <span>CLEARANCE: L5</span>
+                        <span>STATUS: ACTIVE</span>
+                    </div>
+                    <div class="panel-status font-mono">
+                        <span class="status-label">SENSOR GRID:</span>
+                        <span id="hero-coords">X: 0.00 | Y: 0.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="section-header font-mono">
+                    <span class="section-number">01.</span>
+                    <h2 class="section-title">About Me</h2>
+                    <span class="section-line"></span>
+                </div>
+                
+                <div class="about-grid">
+                    <!-- Profile Photo -->
+                    <div class="about-photo-wrapper">
+                        <div class="profile-photo-frame">
+                            <div class="frame-corner top-left"></div>
+                            <div class="frame-corner top-right"></div>
+                            <div class="frame-corner bottom-left"></div>
+                            <div class="frame-corner bottom-right"></div>
+                            <img src="profile-new.jpg" alt="Profile Photo" class="profile-photo" />
+                        </div>
+                        <div class="profile-label font-mono">DESIGNATOR: CPO_ROBOTICS_01</div>
+                    </div>
+
+                    <!-- Bio Text -->
+                    <div class="about-text">
+                        <p class="about-lead">
+                            I focus on bringing static mechanisms to life—engineering the precise intersection where structural hardware, embedded processors, and closed-loop control algorithms meet.
+                        </p>
+                        <p>
+                            My work revolves around designing cyber-physical systems from the ground up: modeling mechanical link kinematics, designing embedded sensor interfaces, and writing control loops to govern dynamic behaviors. I specialize in turning design schematics and theoretical mathematics into robust, moving machinery.
+                        </p>
+                        <p>
+                            With a deep interest in automated platforms and robotics, I aim to develop adaptable systems that solve complex, real-world problems. I am always open to collaborating with fellow engineers and creators on projects that push the envelope of physical computing and automation.
+                        </p>
+                    </div>
+
+                    <!-- Stat Cards -->
+                    <div class="about-stats-panel font-mono">
+                        <div class="stat-card">
+                            <div class="stat-value">3D</div>
+                            <div class="stat-label">CAD Design & Simulation</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">MCU</div>
+                            <div class="stat-label">Embedded Architecture</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">ROS</div>
+                            <div class="stat-label">Robotics Middleware</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">PID</div>
+                            <div class="stat-label">Feedback Control Systems</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="experience-section">
+            <div class="container">
+                <div class="section-header font-mono">
+                    <span class="section-number">02.</span>
+                    <h2 class="section-title">Professional Experience</h2>
+                    <span class="section-line"></span>
+                </div>
+
+                <div class="timeline">
+                    <!-- Item 1: Liftoff -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-meta">
+                                <span class="timeline-date">Oct 2023 - Sep 2024</span>
+                                <span class="timeline-duration">// 1 yr</span>
+                                <span class="timeline-location">India (On-site)</span>
+                            </div>
+                            <h3 class="timeline-company">Liftoff</h3>
+                            <h4 class="timeline-role">Design Associate</h4>
+                            <p class="timeline-desc">
+                                Contributed to design initiatives, creating visual assets and hardware/product design concepts.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Aaruush, SRM University -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-meta">
+                                <span class="timeline-date">Dec 2023 - Sep 2025</span>
+                                <span class="timeline-duration">// 1 yr 10 mos</span>
+                            </div>
+                            <h3 class="timeline-company">Aaruush, SRM University</h3>
+                            
+                            <div class="timeline-sub-roles">
+                                <div class="sub-role-item">
+                                    <h4 class="timeline-role">Committee Head</h4>
+                                    <div class="timeline-meta">
+                                        <span class="timeline-date">Apr 2025 - Sep 2025</span>
+                                        <span class="timeline-duration">// 6 mos</span>
+                                        <span class="timeline-location">On-site</span>
+                                    </div>
+                                    <p class="timeline-desc">
+                                        Led the committee, managed team deliverables, coordinated scheduling, and oversaw technical execution.
+                                    </p>
+                                </div>
+                                <div class="sub-role-item">
+                                    <h4 class="timeline-role">Committee Member</h4>
+                                    <div class="timeline-meta">
+                                        <span class="timeline-date">Dec 2023 - May 2025</span>
+                                        <span class="timeline-duration">// 1 yr 6 mos</span>
+                                    </div>
+                                    <p class="timeline-desc">
+                                        Supported organization logistics, design operations, and technical coordination for university events.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: SRM Automation Club -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-meta">
+                                <span class="timeline-date">Mar 2024 - Aug 2025</span>
+                                <span class="timeline-duration">// 1 yr 6 mos</span>
+                                <span class="timeline-location">Chennai, Tamil Nadu, India (On-site)</span>
+                            </div>
+                            <h3 class="timeline-company">SRM AUTOMATION CLUB</h3>
+                            <h4 class="timeline-role">Mechanical Team Senior Member</h4>
+                            <p class="timeline-desc">
+                                Developed mechanical systems, modeled components in SolidWorks, performed structural analysis, and collaborated on automated robot platforms.
+                            </p>
+                            <div class="timeline-skills">
+                                <span class="timeline-skill-tag">SOLIDWORKS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4: dBug Labs -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-meta">
+                                <span class="timeline-date">Apr 2024 - Sep 2024</span>
+                                <span class="timeline-duration">// 6 mos</span>
+                                <span class="timeline-location">Chennai, Tamil Nadu, India</span>
+                            </div>
+                            <h3 class="timeline-company">dBug Labs</h3>
+                            <h4 class="timeline-role">Creative Associate</h4>
+                            <p class="timeline-desc">
+                                Designed interactive user experiences (UI/UX) and produced motion graphics for product presentations and software interfaces.
+                            </p>
+                            <div class="timeline-skills">
+                                <span class="timeline-skill-tag">Motion Graphics</span>
+                                <span class="timeline-skill-tag">UI/UX</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 5: SQAC -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-meta">
+                                <span class="timeline-date">Apr 2025 - Nov 2025</span>
+                                <span class="timeline-duration">// 8 mos</span>
+                                <span class="timeline-location">Chennai, Tamil Nadu, India</span>
+                            </div>
+                            <h3 class="timeline-company">SQAC</h3>
+                            <h4 class="timeline-role">Creatives Lead</h4>
+                            <p class="timeline-desc">
+                                Led the creative design team, directed visual branding, and designed high-quality motion graphics and animations.
+                            </p>
+                            <div class="timeline-skills">
+                                <span class="timeline-skill-tag">Motion Graphics</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 6: KapiDhwaj Dynamics Pvt. Ltd. (Milestone Highlight) -->
+                    <div class="timeline-item milestone-highlight">
+                        <div class="timeline-dot pulsing-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-meta">
+                                <span class="timeline-date">Mar 2025 - Present</span>
+                                <span class="timeline-duration">// 1 yr 4 mos</span>
+                                <span class="timeline-location">Chennai, Tamil Nadu, India (On-site)</span>
+                                <span class="milestone-badge font-mono">[CORE_MILESTONE // FOUNDING_VENTURE]</span>
+                            </div>
+                            <h3 class="timeline-company">KapiDhwaj Dynamics Pvt. Ltd.</h3>
+                            
+                            <div class="timeline-sub-roles">
+                                <div class="sub-role-item">
+                                    <h4 class="timeline-role">Chief Product Officer</h4>
+                                    <div class="timeline-meta">
+                                        <span class="timeline-date">Apr 2025 - Present</span>
+                                        <span class="timeline-duration">// 1 yr 3 mos</span>
+                                    </div>
+                                    <p class="timeline-desc">
+                                        Heading product design and engineering, translating customer needs into mechanical and embedded system requirements.
+                                    </p>
+                                </div>
+                                <div class="sub-role-item">
+                                    <h4 class="timeline-role">Co-Founder</h4>
+                                    <div class="timeline-meta">
+                                        <span class="timeline-date">Mar 2025 - Present</span>
+                                        <span class="timeline-duration">// 1 yr 4 mos</span>
+                                    </div>
+                                    <p class="timeline-desc">
+                                        Co-founded the venture, established core technological vision, and managed early-stage robotics product strategy.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+        <!-- Education Section -->
+        <section id="education" class="education-section">
+            <div class="container">
+                <div class="section-header font-mono">
+                    <span class="section-number">03.</span>
+                    <h2 class="section-title">Academic Background</h2>
+                    <span class="section-line"></span>
+                </div>
+
+                <div class="education-grid">
+                    <article class="education-card">
+                        <div class="education-meta font-mono">2009 – 2023</div>
+                        <h3 class="education-institution">Jaspal Kaur Public School</h3>
+                        <p class="education-degree">Nursery - Class 10</p>
+                        <p class="education-detail">Completed education from nursery to Class 10 at the same school with a strong focus on science, mathematics, and performing arts.</p>
+                    </article>
+                    <article class="education-card">
+                        <div class="education-meta font-mono">2023</div>
+                        <h3 class="education-institution">Jaspal Kaur Public School</h3>
+                        <p class="education-degree">Class 12 — Non Medical</p>
+                        <p class="education-detail">Finished Class 12 in the Science stream while also developing musical ability through orchestral music.</p>
+                    </article>
+                    <article class="education-card">
+                        <div class="education-meta font-mono">2023 – 2027</div>
+                        <h3 class="education-institution">SRMIST, Kattankulathur, Chennai, Tamil Nadu</h3>
+                        <p class="education-degree">Mechatronics Engineering — Robotics specialization</p>
+                        <p class="education-detail">Pursuing a degree in Mechatronics with specialization in robotics, research, and development.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Spec Sheet Section -->
+        <section id="skills" class="skills-section">
+            <div class="container">
+                <div class="section-header font-mono">
+                    <span class="section-number">04.</span>
+                    <h2 class="section-title">Technical Specifications</h2>
+                    <span class="section-line"></span>
+                </div>
+                
+                <div class="skills-blueprint-container">
+                    <div class="skills-grid">
+                        <!-- Mechanical Spec Card -->
+                        <div class="spec-card">
+                            <div class="spec-header font-mono">
+                                <span class="spec-id">DEP_01</span>
+                                <h3 class="spec-title">MECHANICAL</h3>
+                            </div>
+                            <ul class="spec-list">
+                                <li>
+                                    <span class="spec-item-name">3D CAD Modeling</span>
+                                    <span class="spec-item-value">Fusion 360, SolidWorks</span>
+                                </li>
+                                <li>
+                                    <span class="spec-item-name">Fluid Dynamics</span>
+                                    <span class="spec-item-value">FEA, CFD Simulation</span>
+                                </li>
+                                <li>
+                                    <span class="spec-item-name">Aerodynamic Analysis</span>
+                                    <span class="spec-item-value">rasAEROII, Drag & Stability Modeling</span>
+                                </li>
+                                <li>
+                                    <span class="spec-item-name">Kinematics & Dynamics</span>
+                                    <span class="spec-item-value">D-H Parameters, Linkages</span>
+                                </li>
+                                <li>
+                                    <span class="spec-item-name">Rapid Prototyping</span>
+                                    <span class="spec-item-value">3D Printing, CNC Milling</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Electrical/Embedded Spec Card -->
+                        <div class="spec-card">
+                            <div class="spec-header font-mono">
+                                <span class="spec-id">DEP_02</span>
+                                <h3 class="spec-title">ELECTRICAL & EMBEDDED</h3>
+                            </div>
+                            <ul class="spec-list">
+                                <li>
+                                    <span class="spec-item-name">PCB Layout & Design</span>
+                                    <span class="spec-item-value">Altium, KiCad</span>
+                                </li>
+                                <li>
+                                    <span class="spec-item-name">Microcontrollers</span>
+                                    <span class="spec-item-value">STM32, ESP32, Arduino</span>
+                                </li>
+                                <li>
+                                    <span class="spec-item-name">Communication Protocols</span>
+                                    <span class="spec-item-value">I2C, SPI, CAN, UART</span>
+                                </li>
+                                <li>
+                                    <span class="spec-item-name">Sensor Integration</span>
+                                    <span class="spec-item-value">Sensor Fusion, IMUs, Encoders, LiDAR</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Software/Control Spec Card -->
+                        <div class="spec-card">
+                            <div class="spec-header font-mono">
+                                <span class="spec-id">DEP_03</span>
+                                <h3 class="spec-title">SOFTWARE & CONTROL</h3>
+                            </div>
+                            <ul class="spec-list">
+                                <li>
+                                    <span class="spec-item-name">Languages</span>
+                                    <span class="spec-item-value">C++, Python, MATLAB</span>
+                                </li>
+                                <li>
+                                    <span class="spec-item-name">Robotics Development</span>
+                                    <span class="spec-item-value">ROS 2, Gazebo, URDF</span>
+                                </li>
+                                <li>
+                                    <span class="spec-item-name">Control Algorithms</span>
+                                    <span class="spec-item-value">PID, State-Space, MPC</span>
+                                </li>
+                                <li>
+                                    <span class="spec-item-name">Signal Processing</span>
+                                    <span class="spec-item-value">Filters (Kalman), FFT</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <div class="section-header font-mono">
+                    <span class="section-number">05.</span>
+                    <h2 class="section-title">Projects Directory</h2>
+                    <span class="section-line"></span>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <article class="project-card">
+                        <div class="project-card-header font-mono">
+                            <span class="proj-id">SYS_PRJ_01</span>
+                            <span class="proj-tag">ROBOTIC ARM</span>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">3 DOF Robotic Arm</h3>
+                            <p class="project-desc">
+                                Designed and built a 3-DOF robotic arm capable of precise pick-and-place operations using servo motors and inverse kinematics. Integrated basic control through microcontroller programming for real-time movement execution.
+                            </p>
+                        </div>
+                        <div class="project-tech font-mono">
+                            <span>SolidWorks</span>
+                            <span>CoppeliaSim</span>
+                            <span>Servo Control</span>
+                            <span>Inverse Kinematics</span>
+                        </div>
+                        <div class="project-footer">
+                            <a href="#" class="project-link">
+                                <span>View Documentation</span>
+                                <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project-card">
+                        <div class="project-card-header font-mono">
+                            <span class="proj-id">SYS_PRJ_02</span>
+                            <span class="proj-tag">PNEUMATICS</span>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Pneumatic Music System</h3>
+                            <p class="project-desc">
+                                Designed and built a pneumatic music system using a pan flute, controlled via solenoid valves and microcontroller logic. Developed airflow timing and control algorithms to produce accurate musical notes through automated actuation.
+                            </p>
+                        </div>
+                        <div class="project-tech font-mono">
+                            <span>SolidWorks</span>
+                            <span>LTSpice</span>
+                            <span>FluidSim</span>
+                            <span>Automation</span>
+                        </div>
+                        <div class="project-footer">
+                            <a href="#" class="project-link">
+                                <span>View Documentation</span>
+                                <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="project-card">
+                        <div class="project-card-header font-mono">
+                            <span class="proj-id">SYS_PRJ_03</span>
+                            <span class="proj-tag">QUADRUPED</span>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Dev Shuni(Robot Dog)</h3>
+                            <p class="project-desc">
+                                Designed and built a quadruped robotic dog capable of stable walking, obstacle detection, and remote control. Integrated sensors and servo-driven joints to mimic real-time animal-like motion.
+                            </p>
+                        </div>
+                        <div class="project-tech font-mono">
+                            <span>SolidWorks</span>
+                            <span>Ansys</span>
+                            <span>LTSpice</span>
+                            <span>Quadruped</span>
+                        </div>
+                        <div class="project-footer">
+                            <a href="#" class="project-link">
+                                <span>View Documentation</span>
+                                <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="project-card">
+                        <div class="project-card-header font-mono">
+                            <span class="proj-id">SYS_PRJ_04</span>
+                            <span class="proj-tag">AERONAUTICS</span>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Autonomous Fire-Extinguishing Drone (FireDrop)</h3>
+                            <p class="project-desc">
+                                Developed a drone-based system capable of deploying fire-extinguishing balls over high-alert or hard-to-reach fire zones. Integrated remote-controlled dropping mechanism and aerial targeting to assist in rapid fire suppression.
+                            </p>
+                        </div>
+                        <div class="project-tech font-mono">
+                            <span>SolidWorks</span>
+
+                            <span>Ansys</span>
+                            <span>Matlab</span>
+                            <span>Aerial Design</span>
+                        </div>
+                        <div class="project-footer">
+                            <a href="#" class="project-link">
+                                <span>View Documentation</span>
+                                <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 5 -->
+                    <article class="project-card">
+                        <div class="project-card-header font-mono">
+                            <span class="proj-id">SYS_PRJ_05</span>
+                            <span class="proj-tag">WAREHOUSE</span>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Multiholonomic Warehouse Robotics</h3>
+                            <p class="project-desc">
+                                Designed and simulated multi-holonomic robotic systems for automated warehouse management, focusing on coordinated material handling, autonomous navigation, and space optimization. The project used simulation-driven validation to demonstrate robust multi-robot coordination and Industry 4.0 readiness.
+                            </p>
+                        </div>
+                        <div class="project-tech font-mono">
+                            <span>SolidWorks</span>
+                            <span>Matlab</span>
+                            <span>ROS 2</span>
+                            <span>Gazebo</span>
+                        </div>
+                        <div class="project-footer">
+                            <a href="#" class="project-link">
+                                <span>View Documentation</span>
+                                <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 6 -->
+                    <article class="project-card">
+                        <div class="project-card-header font-mono">
+                            <span class="proj-id">SYS_PRJ_06</span>
+                            <span class="proj-tag">VTOL</span>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">VTOL Flight Control Development</h3>
+                            <p class="project-desc">
+                                Built a VTOL system that deepened PID tuning skills and control systems knowledge through practical flight testing. The project covered attitude stabilization, transition dynamics, and adaptive control for vertical takeoff and cruise flight modes.
+                            </p>
+                        </div>
+                        <div class="project-tech font-mono">
+                            <span>PID Tuning</span>
+                            <span>Control Systems</span>
+                            <span>Matlab</span>
+                            <span>VTOL</span>
+                        </div>
+                        <div class="project-footer">
+                            <a href="#" class="project-link">
+                                <span>View Documentation</span>
+                                <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 7 -->
+                    <article class="project-card">
+                        <div class="project-card-header font-mono">
+                            <span class="proj-id">SYS_PRJ_07</span>
+                            <span class="proj-tag">MANUFACTURING</span>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Tool Life Prediction App</h3>
+                            <p class="project-desc">
+                                Developed an app for basic manufacturing systems to predict tool life using Taylor’s equation and machining parameters. It combined tool life modeling with material and process analysis to help optimize tool change schedules and machining reliability.
+                            </p>
+                        </div>
+                        <div class="project-tech font-mono">
+                            <span>Python</span>
+                            <span>Taylor Equation</span>
+                            <span>Manufacturing</span>
+                            <span>Analytics</span>
+                        </div>
+                        <div class="project-footer">
+                            <a href="#" class="project-link">
+                                <span>View Documentation</span>
+                                <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header font-mono">
+                    <span class="section-number">06.</span>
+                    <h2 class="section-title">Signal Establishment</h2>
+                    <span class="section-line"></span>
+                </div>
+                
+                <div class="contact-container">
+                    <div class="contact-details">
+                        <h3 class="contact-title">Let's collaborate on the physical stack.</h3>
+                        <p class="contact-desc">
+                            I am always looking for opportunities to design, code, and deploy robotics, control systems, and automated mechanisms. Whether you have a project idea, a job opportunity, or just want to geek out about motors, feel free to reach out.
+                        </p>
+                        
+                        <div class="contact-social-links font-mono">
+                            <a href="mailto:paavan.parmar19@gmail.com" class="social-link" aria-label="Gmail">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 5h18v14H3z" />
+                                    <path d="M3 5l9 7 9-7" />
+                                    <path d="M3 19l7-6" />
+                                    <path d="M21 19l-7-6" />
+                                </svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/paavan-parmar-14813923a/" target="_blank" class="social-link" aria-label="LinkedIn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="2" width="20" height="20" rx="4" />
+                                    <path d="M8 11.5v6.5" />
+                                    <path d="M8 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" />
+                                    <path d="M12.5 17.5v-4a1.5 1.5 0 0 1 3 0v4" />
+                                </svg>
+                            </a>
+                            <a href="https://www.instagram.com/be_evil_be_happy/" target="_blank" class="social-link" aria-label="Instagram">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="4" y="4" width="16" height="16" rx="5" />
+                                    <circle cx="12" cy="12" r="4" />
+                                    <path d="M17.5 6.5h.01" />
+                                </svg>
+                            </a>
+                            <a href="https://github.com/TheParmars" target="_blank" class="social-link" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 19c-4.5 1.5-4.5-2-6-2" />
+                                    <path d="M9 20c1.5 0 3-1 4.5-2.5" />
+                                    <path d="M18 12.5a3 3 0 0 0-3-3h-1" />
+                                    <path d="M6 12.5a3 3 0 0 1 3-3h1" />
+                                    <path d="M8 7.5c0-1.5 2.5-2 4-2s4 .5 4 2" />
+                                    <path d="M8 19.5c.5 1 1.5 1 3 1s2.5 0 3-1" />
+                                </svg>
+                            </a>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer font-mono">
+        <div class="container footer-container">
+            <span>© 2026 MECHATRONICS_PORTFOLIO</span>
+            <span>BUILD: STATIC_HTML5_CSS3</span>
+            <span>SYSTEM_T: <span id="sys-uptime">00:00:00</span></span>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
