@@ -37,38 +37,56 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // PREVENT PINCH ZOOM ON DESKTOP
+    document.addEventListener('gesturestart', (e) => {
+        e.preventDefault();
+    }, false);
 
-    // 2. HERO SCHEMATIC COORD TRACKER
+    // 2. HERO SCHEMATIC COORD TRACKER - WITH TOUCH SUPPORT
     const heroPanel = document.querySelector('.hero-blueprint-panel');
     const heroCoords = document.getElementById('hero-coords');
 
     if (heroPanel && heroCoords) {
-        heroPanel.addEventListener('mousemove', (e) => {
+        const updateCoords = (e) => {
             const rect = heroPanel.getBoundingClientRect();
-            // Get mouse position relative to the panel
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
+            let x, y;
+            
+            // Handle both mouse and touch events
+            if (e.touches) {
+                x = e.touches[0].clientX - rect.left;
+                y = e.touches[0].clientY - rect.top;
+            } else {
+                x = e.clientX - rect.left;
+                y = e.clientY - rect.top;
+            }
             
             // Normalize coordinates between 0.00 and 100.00
-            const normX = ((x / rect.width) * 100).toFixed(2);
-            const normY = ((y / rect.height) * 100).toFixed(2);
+            const normX = Math.max(0, Math.min(100, (x / rect.width) * 100)).toFixed(2);
+            const normY = Math.max(0, Math.min(100, (y / rect.height) * 100)).toFixed(2);
             
             heroCoords.textContent = `X: ${normX} | Y: ${normY}`;
             heroPanel.classList.add('panel-active');
-        });
+        };
+
+        heroPanel.addEventListener('mousemove', updateCoords);
+        heroPanel.addEventListener('touchmove', updateCoords);
         
         heroPanel.addEventListener('mouseleave', () => {
             heroCoords.textContent = 'X: 0.00 | Y: 0.00';
             heroPanel.classList.remove('panel-active');
         });
+        
+        heroPanel.addEventListener('touchend', () => {
+            heroCoords.textContent = 'X: 0.00 | Y: 0.00';
+            heroPanel.classList.remove('panel-active');
+        });
     }
-
 
     // 3. TELEMETRY COORDINATES SIMULATOR (SIDEBAR)
     const latElement = document.getElementById('val-lat');
     const lngElement = document.getElementById('val-lng');
     
-    let baseLat = 45.4215; // Ottawa, Canada as default (or arbitrary coordinates)
+    let baseLat = 45.4215;
     let baseLng = -75.6972;
 
     function updateTelemetry() {
@@ -118,14 +136,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }, metricObserverOptions);
     metricCards.forEach(card => metricObserver.observe(card));
 
-
     // 5. ACTIVE NAV LINK HIGHLIGHTER ON SCROLL
     const sections = document.querySelectorAll('section');
     const navLinks = document.querySelectorAll('.nav-link');
 
     const observerOptions = {
         root: null,
-        rootMargin: '-50% 0px -50% 0px', // Trigger when section occupies the middle of viewport
+        rootMargin: '-50% 0px -50% 0px',
         threshold: 0
     };
 
@@ -154,26 +171,43 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinksMobile = document.querySelectorAll('.nav-menu .nav-link');
 
     if (navToggle && navMenu) {
-        navToggle.addEventListener('click', () => {
+        navToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
             navMenu.classList.toggle('active');
             navToggle.classList.toggle('open');
         });
 
+        // Close menu when link is clicked
         navLinksMobile.forEach(link => {
-            link.addEventListener('click', () => {
+            link.addEventListener('click', (e) => {
+                e.stopPropagation();
                 navMenu.classList.remove('active');
                 navToggle.classList.remove('open');
             });
         });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navToggle.contains(e.target) && !navMenu.contains(e.target)) {
+                navMenu.classList.remove('active');
+                navToggle.classList.remove('open');
+            }
+        });
+
+        // Close menu on window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                navMenu.classList.remove('active');
+                navToggle.classList.remove('open');
+            }
+        });
     }
 
     // 7. SCROLL REVEAL ANIMATIONS
-    // Add '.reveal' class to sections and elements we want to fade in/slide up
     const revealElements = document.querySelectorAll(
         '.about-text, .about-stats-panel, .timeline-content, .spec-card, .project-card, .contact-container, .metric-card, .hero-blueprint-panel'
     );
     
-    // Add initial reveal styles dynamically
     revealElements.forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';
@@ -182,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const revealObserverOptions = {
         root: null,
-        rootMargin: '0px 0px -100px 0px', // Trigger slightly before element enters view
+        rootMargin: '0px 0px -100px 0px',
         threshold: 0.15
     };
 
@@ -192,7 +226,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const el = entry.target;
                 el.style.opacity = '1';
                 el.style.transform = 'translateY(0)';
-                // Once revealed, we don't need to observe it anymore
                 observer.unobserve(el);
             }
         });
@@ -201,4 +234,53 @@ document.addEventListener('DOMContentLoaded', () => {
     revealElements.forEach(el => {
         revealObserver.observe(el);
     });
+
+    // 8. DISABLE DOUBLE TAP ZOOM ON INTERACTIVE ELEMENTS
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', (e) => {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 300) {
+            e.preventDefault();
+        }
+        lastTouchEnd = now;
+    }, false);
+
+    // 9. SMOOTH SCROLL FALLBACK FOR OLDER BROWSERS
+    function smoothScroll(target) {
+        const element = document.querySelector(target);
+        if (element) {
+            const targetPos = element.offsetTop;
+            const startPos = window.pageYOffset;
+            const distance = targetPos - startPos;
+            const duration = 800;
+            let start = null;
+
+            const ease = (t) => {
+                return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+            };
+
+            const run = (timestamp) => {
+                if (start === null) start = timestamp;
+                const progress = (timestamp - start) / duration;
+                if (progress < 1) {
+                    window.scrollTo(0, startPos + distance * ease(progress));
+                    requestAnimationFrame(run);
+                } else {
+                    window.scrollTo(0, targetPos);
+                }
+            };
+
+            requestAnimationFrame(run);
+        }
+    }
+
+    // Add smooth scroll to internal links if CSS scroll-behavior not supported
+    if (!CSS.supports('scroll-behavior', 'smooth')) {
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                smoothScroll(link.getAttribute('href'));
+            });
+        });
+    }
 });
